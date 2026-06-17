@@ -43,15 +43,28 @@ function App() {
     }
     setTodos([newItem, ...todos])
   }
+  const onUpdate = (targetId: number) => {
+    setTodos(
+      todos.map((todo) =>
+        todo.id === targetId ? { ...todo, isDone: !todo.isDone } : todo
+      )
+    )
+  }
+
+  const onDelete = (targetId: number) => {
+    setTodos(todos.filter((todo) => todo.id !== targetId))
+  }
 
   return (
     <div className='App'>
-    <Header />
-    <TodoEditor onCreate={onCreate}/>
-    <TodoList />
+      <Header />
+      <TodoEditor onCreate={onCreate} />
+      <TodoList
+        onUpdate={onUpdate}
+        onDelete={onDelete}
+        todos={todos} />
 
     </div>
   )
 }
-
 export default App
